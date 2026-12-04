@@ -1,0 +1,478 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Bomba</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
+      integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2"
+      crossorigin="anonymous"
+    />
+    <!-- FINE Bootstrap CSS -->
+
+    <link rel="icon" href="img/favicon.ico" />
+
+    <script>
+      var sil = 0,
+        cat = 0;
+      var sillaba = "";
+      var characters = "ABCDEFGHILMNOPQRSTUVZ";
+      var consonants = "BCDFGLMNPRSTVZ";
+      var vocals = "AEIOU";
+      var prob = 0.6;
+
+      var catList = [
+        "NOMI MASCHILI",
+        "NOMI FEMMINILI",
+        "RAZZE DI CANI",
+        "RAZZE DI GATTI",
+        "OGGETTI IN CAMERA",
+        "OGGETTI IN CUCINA",
+        "MARCHE DI MOTO",
+        "PAESI UE",
+        "FILM IN UNA PAROLA",
+        "CAPITALI EUROPEE",
+        "GIOCHI NELLA CESTA",
+        "MESTIERI",
+        "ALBERI",
+        "GUSTI DI GELATO",
+        "PERSONAGGI STORICI",
+        "CALCIATORI",
+        "SUPEREROI",
+        "OGGETTI IN BAGNO",
+        "RETTILI",
+        "MAMMIFERI",
+        "CIBI ESTERI",
+        "TIPI DI PASTA",
+        "CIBI CUCINATI IN FORNO",
+        "GIOCHI DA TAVOLO",
+        "COLORI",
+        "CARTONI ANIMATI",
+        "PAESI DELL'AFRICA",
+        "PERSONAGGI CARTONI ANIMATI",
+        "STATI USA",
+        "SQUADRE CALCIO ITALIANE",
+        "SQUADRE DI CALCIO",
+        "VERDURE VERDI",
+        "INGREDIENTI INSALATA",
+        "SALSE",
+        "FIORI",
+        "SPORT ACQUATICI",
+        "OGGETTI PER IL MARE",
+        "GIOCHI CON LA PALLA",
+        "OGGETTI IN UFFICIO",
+        "PAESI ASIA",
+        "OGGETTI IN CANTIERE",
+        "OGGETTI AL BAR",
+        "OGGETTI IN CLASSE",
+        "UCCELLI",
+        "PESCI",
+        "ERBIVORI",
+        "CARNIVORI",
+        "FILM IN PIU' PAROLE",
+        "FESTIVITA'",
+        "FIUMI",
+        "PROVINCE ITALIANE",
+        "MACCHINE",
+        "PERSONAGGI DISNEY",
+        "ATTORI",
+        "DINOSAURI",
+        "PAROLE CON FOTO",
+        "PAROLE CON LOGIA",
+        "OVIPARI",
+        "MARCHE DI CELLULARI",
+      ];
+      var copiaList = Array.from(catList);
+    </script>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Grandstander:wght@300&family=Syne+Mono&display=swap');
+      body{
+      	font-family: 'Syne Mono', monospace;
+      	font-family: 'Grandstander', cursive;
+      }
+      .btest{
+      	border:1px solid black;
+      }
+      .bomb-img{
+      	position:absolute;
+      	margin:0 auto 1em;
+      	opacity:0.3;
+      	z-index:-1;
+      }
+      #btn-container{
+      	width:100%;
+      	margin: 0 auto;
+      }
+      #cont-spec{
+      	width:80%;
+      	max-width:400px;
+      	height:200px;
+      	margin:1em auto;
+      	border-radius:8px;
+      	box-shadow:2px 1px 2px #888;
+      }
+      #speciale{
+      	font-size:2em;
+      	font-weight:bold;
+      }
+      h1{
+      	border-radius:10px;
+      	text-shadow:2px 1px 2px SandyBrown;
+      }
+      .container{
+      	height:800px;
+      	padding-top:10px;
+      }
+      body{
+      	background-color:#ccc;
+      }
+      .bg-col{
+      	background-color:LightYellow;
+      }
+      .transizione{
+      	display:block;
+      	width:120%;
+      	position:fixed;
+      	transform:scale(1,1);
+      	animation:zoom 0.7s;
+      	left:-10%;
+      	top:50px;
+      	z-index:1;
+      }
+      @keyframes zoom{
+      0%{transform: scale(0.1,0.1);}
+      50%{transform: scale(1.5,1.5)};
+      100%{transform: scale(1.3,1.3);}
+      }
+      .pt{
+      	font-size:2em;
+      }
+      .bordi{
+      	border-radius:5px;
+      	margin:3px;
+      	padding2px;
+      }
+      .bg-orange{
+      	background-color:orange;
+      }
+      .btn-orange{
+      	background-color:orange;
+      }
+      .btn-orange:hover{
+      	background-color:DarkOrange;
+      }
+      .bg-gold{
+      	background-color:gold;
+      	color:black;
+      }
+      .btn-gold{
+      	background-color:gold;
+      }
+      .btn-gold:hover{
+      	background-color:Goldenrod;
+      }
+      .bg-viola{
+      	background-color:BlueViolet;
+      	color:white;
+      }
+      .btn-viola{
+      	background-color:BlueViolet;
+      	color:white;
+      }
+      .btn-viola:hover{
+      	background-color:DarkOrchid;
+      	color:white;
+      }
+      /*
+      #butt-width{
+      	width:100%;
+      	margin:0 auto;
+      }*/
+    </style>
+  </head>
+  <body>
+    <audio id="clock" loop>
+      <source src="audio/clock.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="boom"><source src="audio/boom.mp3" type="audio/mpeg" /></audio>
+    <script>
+      do {
+        var nTeams = prompt("Inserire numero squadre (2-4):") * 1;
+      } while (nTeams < 2 || nTeams > 4);
+    </script>
+
+    <div class="container text-center bg-light">
+      <h1 class="bg-dark text-warning p-2">PASSA LA BOMBA!</h1>
+      <img src="img/bomba1.jpg" class="d-block btest bomb-img" />
+      <img src="img/boom.png" id="boom-img" class="d-none" />
+
+      <div id="btn-container" class="row">
+        <button
+          onclick="pescaCarta()"
+          class="btn-lg btn-success col-10 offset-1 mb-2"
+        >
+          Pesca la carta!
+        </button>
+        <button
+          onclick="startClock()"
+          class="btn-lg btn-warning col-4 offset-1"
+        >
+          Start
+        </button>
+        <button onclick="stopClock()" class="btn-lg btn-danger col-4 offset-2">
+          Stop
+        </button>
+      </div>
+
+      <div id="cont-spec" class="row d-none prima">
+        <p id="speciale" class="col-9"></p>
+      </div>
+
+      <div class="row mt-3 no-gutters">
+        <p id="sq1" class="col bordi bg-primary text-light">Squadra 1</p>
+        <p id="sq2" class="col bordi bg-orange">Squadra 2</p>
+        <p id="sq3" class="col bordi bg-gold">Squadra 3</p>
+        <p id="sq4" class="col bordi bg-viola">Squadra 4</p>
+      </div>
+      <div class="row" id="butt-width">
+        <button id="bp1" onclick="punto(1)" class="btn btn-primary col m-1">
+          +
+        </button>
+        <button
+          id="bm1"
+          onclick="togliPunto(1)"
+          class="btn btn-primary col m-1"
+        >
+          -
+        </button>
+        <button id="bp2" onclick="punto(2)" class="btn btn-orange col m-1">
+          +
+        </button>
+        <button id="bm2" onclick="togliPunto(2)" class="btn btn-orange col m-1">
+          -
+        </button>
+        <button id="bp3" onclick="punto(3)" class="btn btn-gold col m-1">
+          +
+        </button>
+        <button id="bm3" onclick="togliPunto(3)" class="btn btn-gold col m-1">
+          -
+        </button>
+        <button id="bp4" onclick="punto(4)" class="btn btn-viola col m-1">
+          +
+        </button>
+        <button id="bm4" onclick="togliPunto(4)" class="btn btn-viola col m-1">
+          -
+        </button>
+      </div>
+      <div class="row">
+        <p id="pt1" class="col pt">0</p>
+        <p id="pt2" class="col pt">0</p>
+        <p id="pt3" class="col pt">0</p>
+        <p id="pt4" class="col pt">0</p>
+      </div>
+      <script>
+        var punti = [0, 0, 0, 0];
+        for (i = 4; i > nTeams; i--) {
+          document.getElementById("sq" + i).setAttribute("class", "d-none");
+          document.getElementById("bp" + i).setAttribute("class", "d-none");
+          document.getElementById("bm" + i).setAttribute("class", "d-none");
+          document.getElementById("pt" + i).setAttribute("class", "d-none");
+        }
+        function punto(n) {
+          punti[n - 1]++;
+          document.getElementById("pt" + n).innerHTML = punti[n - 1];
+        }
+        function togliPunto(n) {
+          if (punti[n - 1] > 0) {
+            punti[n - 1]--;
+            document.getElementById("pt" + n).innerHTML = punti[n - 1];
+          }
+        }
+      </script>
+    </div>
+
+    <script>
+      <!-- PESCA CARTA -->
+      function pescaCarta() {
+        var d = Math.random();
+
+        if (d < prob) {
+          sillabe();
+        } else {
+          categorie();
+        }
+
+        document
+          .getElementById("cont-spec")
+          .setAttribute(
+            "class",
+            "row justify-content-center align-items-center bg-col btest",
+          );
+      }
+    </script>
+
+    <script>
+      <!-- SILLABE -->
+      function sillabe() {
+        sil++;
+        //console.log("sillabe");
+
+        var scelta = sceltaPosizione();
+
+        sillaba = makeString();
+        document.getElementById("speciale").innerHTML =
+          scelta + "<br/>" + sillaba;
+      }
+
+      function sceltaPosizione() {
+        var r = Math.floor(Math.random() * 3);
+        if (r == 0) {
+          return "VALE TUTTO";
+        } else if (r == 1) {
+          return "NON ALL'INIZIO";
+        } else {
+          return "NON ALLA FINE";
+        }
+      }
+
+      function makeString() {
+        //var lunghezza=2;
+        var result = "";
+        var charactersLength = characters.length;
+        var consonantsLength = consonants.length;
+        var vocalsLength = vocals.length;
+
+        var rand1 = Math.floor(Math.random() * charactersLength);
+        result += characters.charAt(rand1);
+
+        if (vocals.search(result) >= 0) {
+          // VOCALI
+          var rand2 = Math.floor(Math.random() * consonantsLength);
+          result += consonants.charAt(rand2);
+        } else if (rand1 == 7) {
+          // LETTERA H
+          var l1 = Math.random();
+          var l2 = Math.random();
+          if (l1 < 0.5) {
+            // METTO C
+            result = "C" + result;
+          } else {
+            // METTO G
+            result = "G" + result;
+          }
+          if (l2 < 0.6) {
+            // METTO E
+            result = result + "E";
+          } else {
+            // METTO I
+            result = result + "I";
+          }
+        } else if (rand1 == 14) {
+          // LETTERA Q
+          var l1 = Math.floor(Math.random() * 4);
+          if (l1 == 0) {
+            result += "UA";
+          } else if (l1 == 1) {
+            result += "UE";
+          } else if (l1 == 2) {
+            result += "UI";
+          } else {
+            result += "UO";
+          }
+        } else {
+          var rand2 = Math.floor(Math.random() * vocalsLength);
+          result += vocals.charAt(rand2);
+        }
+        console.log(result);
+        return result;
+      }
+    </script>
+
+    <script>
+      <!-- CATEGORIE -->
+      function categorie() {
+        cat++;
+        //console.log("categorie");
+
+        var rand1 = Math.floor(Math.random() * catList.length);
+        document.getElementById("speciale").innerHTML = catList[rand1];
+
+        // TOLGO ELEMENTI GIA' USCITI:
+        catList.splice(rand1, 1);
+        //document.getElementById("speciale").innerHTML = "<br/>"+catList;
+
+        if (catList.length == 0) {
+          alert(" ULTIMA CATEGORIA!! \n D'ora in poi solo sillabe");
+          prob = 1;
+        }
+      }
+    </script>
+
+    <script>
+      <!-- TIMER -->
+      var x = document.getElementById("clock");
+      var y = document.getElementById("boom");
+      var checkExplosion = false;
+
+      function startClock() {
+        var time = 10000 + Math.floor(Math.random() * 50000);
+        console.log("time: " + time);
+        x.volume = 1.0;
+        y.volume = 1.0;
+        x.play();
+        checkExplosion = true;
+        setTimeout("boom()", time);
+      }
+
+      function boom() {
+        x.pause();
+        if (checkExplosion) {
+          document
+            .getElementById("boom-img")
+            .setAttribute("class", "transizione");
+          setTimeout("boomImgOut()", 1800);
+          y.play();
+        }
+        x.load();
+      }
+      function boomImgOut() {
+        document.getElementById("boom-img").setAttribute("class", "d-none");
+      }
+
+      /*function stopAll(){
+		y.pause();
+	}*/
+
+      function stopClock() {
+        x.pause();
+        x.load();
+        //setTimeout("boom()",10);
+        checkExplosion = false;
+        setTimeout("boom()", 1);
+        setTimeout("boomImgOut()", 10);
+        //y.volume=0;
+        y.load();
+      }
+    </script>
+
+    <script
+      src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
